@@ -6,7 +6,7 @@ start with <Conditional-2>
 connect by <Conditional-3>
 order siblings by <conditional-4>;
  
-<Conditional-1>：过滤条件，用于对返回的所有记录进行过滤。（关联条件和过滤条件有区别，关联条件最先执行）  www.2cto.com  
+<Conditional-1>：过滤条件，用于对返回的所有记录进行过滤。（关联条件和过滤条件有区别，关联条件最先执行）   
 <Conditional-2>：根节点条件，只用于第一次过滤出根节点。
 <Conditional-3>：连接条件，nocycle关键字，防止循环；prior操作符，用于层级条件，没有prior操作符不会发生层级关联，一个connect by语句中可以有多个prior条件，也可以有其他普通条件，但是prior不能用于sequence序列。
 <conditional-4>：同级节点排序条件。
@@ -45,7 +45,7 @@ select a.child,
 08
        decode(connect_by_isleaf, 1, '是', '否') "是否子节点"
 09
-from test_connect_by a  www.2cto.com  
+from test_connect_by a   
 10
 start with a.parent is null --从parent为空开始扫描
 11
@@ -106,7 +106,7 @@ CREATE OR REPLACE FUNCTION f_hex_to_dec(p_str IN VARCHAR2) RETURN VARCHAR2 IS
 09
     v_return  VARCHAR2(4000);
 10
-  BEGIN  www.2cto.com  
+  BEGIN   
 11
     SELECT SUM(DATA) INTO v_return
 12
@@ -128,7 +128,7 @@ CREATE OR REPLACE FUNCTION f_hex_to_dec(p_str IN VARCHAR2) RETURN VARCHAR2 IS
 20
                    END) * power(16, length(p_str) - rownum) DATA
 21
-              FROM dual  www.2cto.com  
+              FROM dual  
 22
             CONNECT BY rownum <= length(p_str));
 23
